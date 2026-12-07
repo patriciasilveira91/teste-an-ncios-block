@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "BaixaVídeo — Localizador de MP4",
+  "version": "1.0.0",
+  "description": "Localiza vídeos MP4 disponíveis na página aberta e permite baixá-los.",
+  "minimum_chrome_version": "96",
+  "permissions": ["activeTab", "downloads"],
+  "action": {"default_title": "Localizar vídeos MP4", "default_popup": "popup.html"},
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle",
+    "all_frames": true
+  }]
+}
