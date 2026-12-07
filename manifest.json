@@ -1,18 +1,1 @@
-{
-  "manifest_version": 3,
-  "name": "BaixaVídeo — Localizador de MP4",
-  "version": "1.1.0",
-  "description": "Encontra vídeos MP4 diretos em páginas abertas e permite copiar o link ou baixar pelo navegador.",
-  "minimum_chrome_version": "96",
-  "permissions": ["activeTab", "downloads"],
-  "action": {
-    "default_title": "Localizar vídeos MP4",
-    "default_popup": "popup.html"
-  },
-  "content_scripts": [{
-    "matches": ["http://*/*", "https://*/*"],
-    "js": ["content.js"],
-    "run_at": "document_idle",
-    "all_frames": true
-  }]
-}
+{"manifest_version":3,"name":"VideoGrab — Downloader de vídeos","version":"1.0.0","description":"Detecta vídeos disponíveis na página atual e permite baixar arquivos de vídeo compatíveis.","permissions":["activeTab","downloads","storage","scripting"],"action":{"default_title":"VideoGrab — encontrar vídeos","default_popup":"popup.html"},"background":{"service_worker":"background.js"},"content_scripts":[{"matches":["<all_urls>"],"js":["content.js"],"run_at":"document_idle"}],"icons":{}}
