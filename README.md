@@ -1,28 +1,36 @@
-# BaixaVídeo — Localizador de MP4
+# VideoGrab — extensão para baixar vídeos
 
-Extensão para Chrome, Edge e navegadores Chromium compatíveis. Examina a página aberta, identifica endereços diretos de arquivos MP4 e inicia o download pelo gerenciador nativo do navegador.
+Extensão para Chrome e navegadores Chromium, usando Manifest V3. Detecta elementos de vídeo e links diretos para arquivos de vídeo na página atual e envia os downloads compatíveis ao gerenciador nativo do navegador.
 
 ## Instalação
+1. Baixe este repositório como ZIP e extraia os arquivos.
+2. Abra chrome://extensions no Chrome.
+3. Ative Modo do desenvolvedor.
+4. Clique em Carregar sem compactação.
+5. Selecione a pasta que contém manifest.json.
+6. Abra uma página com vídeo, clique no ícone VideoGrab e selecione Atualizar.
 
-1. Baixe o repositório em **Code → Download ZIP** e extraia os arquivos.
-2. Abra `chrome://extensions` (ou `edge://extensions`).
-3. Ative **Modo do desenvolvedor**.
-4. Clique em **Carregar sem compactação** e selecione a pasta extraída.
-5. Abra uma página com vídeo, clique no ícone BaixaVídeo e em **Procurar vídeos nesta página**.
-6. Clique em **Baixar MP4** no resultado desejado.
+## O que funciona
+- Elementos HTML video e source.
+- Links diretos HTTP/HTTPS com extensões MP4, WebM, MOV, M4V e OGV.
+- Downloads via API chrome.downloads, com diálogo para escolher o destino.
+- Detecção local na aba atual; nenhum backend ou conta é necessário.
 
-## O que é detectado
+## Limitações
+A extensão não converte formatos. Um arquivo WebM, MOV ou OGV é salvo no formato original, não convertido para MP4. Para obter MP4, a página precisa disponibilizar um arquivo MP4 direto.
 
-- Elementos HTML `<video>` e `<source>`.
-- Links diretos terminados em `.mp4`.
-- Recursos MP4 observados pelo navegador durante o carregamento.
+Não contorna DRM, paywalls, autenticação, controles de acesso ou restrições técnicas/de direitos autorais. Fluxos HLS (.m3u8), DASH (.mpd), URLs blob, vídeos protegidos e mídia segmentada não são tratados como downloads MP4 diretos. Use os recursos oficiais de download/exportação do site quando disponíveis.
 
-## Limitações e uso responsável
+## Permissões
+- activeTab: interagir com a aba quando o usuário abre a extensão.
+- downloads: iniciar downloads solicitados pelo usuário.
+- storage: reservada para preferências futuras.
+- scripting: permissão técnica para futuras melhorias de inspeção.
 
-A extensão localiza arquivos MP4 diretos. Não converte automaticamente HLS (`.m3u8`), DASH (`.mpd`) ou fluxos segmentados. Não remove DRM, não contorna paywalls, autenticação ou controles de acesso. Sites com tokens temporários, players especiais ou restrições podem impedir a detecção/download.
+O script de conteúdo lê apenas elementos e links de mídia da página aberta. Não transmite os dados para serviços externos.
 
-Baixe somente vídeos próprios, de domínio público ou cujo titular tenha autorizado o download. Respeite os termos do site e a legislação aplicável.
+## Desenvolvimento
+Não requer Node.js, compilação, conta ou chave de API. Arquivos principais: manifest.json, popup.html, popup.css, popup.js, content.js e background.js.
 
-## Privacidade e permissões
-
-A análise acontece localmente no navegador; nenhum vídeo é enviado a servidor externo. `activeTab` permite acessar a aba ativa após a ação do usuário; `downloads` inicia o download escolhido. O script de conteúdo lê elementos de mídia da página.
+## Licença
+Defina uma licença antes de redistribuir publicamente o projeto.
