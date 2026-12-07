@@ -1,1 +1,9 @@
-{"manifest_version":3,"name":"VideoGrab — Downloader de vídeos","version":"1.0.0","description":"Detecta vídeos disponíveis na página atual e permite baixar arquivos de vídeo compatíveis.","permissions":["activeTab","downloads","storage","scripting"],"action":{"default_title":"VideoGrab — encontrar vídeos","default_popup":"popup.html"},"background":{"service_worker":"background.js"},"content_scripts":[{"matches":["<all_urls>"],"js":["content.js"],"run_at":"document_idle"}],"icons":{}}
+{
+  "manifest_version": 3,
+  "name": "VideoGrab — Downloader de vídeos",
+  "version": "1.0.1",
+  "description": "Detecta vídeos MP4 disponíveis na aba atual e permite baixar arquivos compatíveis.",
+  "permissions": ["activeTab", "downloads", "scripting"],
+  "action": {"default_title":"VideoGrab — encontrar vídeos","default_popup":"popup.html"},
+  "background": {"service_worker":"background.js"}
+}
