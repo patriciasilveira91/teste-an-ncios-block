@@ -1,31 +1,38 @@
-# VideoGrab — aplicativo web de downloads MP4
+# VideoGrab — downloads MP4
 
-O VideoGrab oferece uma interface web simples para iniciar downloads de arquivos MP4 por URL direta. O projeto também mantém a extensão Chromium original em seus arquivos separados.
+O VideoGrab reúne uma ferramenta web estática e uma extensão Chromium para trabalhar com **links diretos de arquivos MP4**.
 
 ## Aplicativo web
 
-Abra `index.html` em um navegador ou publique a raiz do repositório em um serviço de hospedagem estática (por exemplo, GitHub Pages).
+Abra `index.html` localmente ou publique a raiz do repositório em uma hospedagem estática, como GitHub Pages.
 
-1. Cole o endereço direto de um arquivo com extensão `.mp4`.
-2. Clique em **Baixar MP4**.
-3. O navegador tentará abrir ou baixar o arquivo conforme as permissões e cabeçalhos enviados pelo servidor de origem.
+1. Cole uma URL HTTP ou HTTPS que aponte diretamente para um arquivo terminado em `.mp4`.
+2. Clique em **Continuar** para validar o endereço no navegador.
+3. Use **Abrir MP4**. Se o navegador reproduzir o vídeo, use o menu do player para salvar/baixar quando disponível.
 
-Não é necessário backend, conta ou chave de API. A interface não envia URLs a um servidor próprio.
-
-## Limitações importantes
-
-A aplicação web não consegue extrair mídia de páginas de plataformas de vídeo. Ela aceita apenas URLs diretas de arquivos MP4. O atributo de download pode ser ignorado pelo navegador em links de outra origem; nesse caso, o servidor pode abrir o vídeo em vez de baixá-lo. A experiência também depende de CORS, autenticação, cabeçalhos e políticas do servidor. Não converte WebM/MOV, não baixa HLS/DASH e não contorna DRM, paywalls ou controles de acesso.
-
-Baixe somente conteúdo que você tem autorização para salvar e prefira os recursos oficiais de download dos sites.
+A validação e a interface funcionam localmente. O aplicativo não tem backend, não armazena histórico e não envia o link a um servidor próprio. O navegador pode ignorar o atributo de download para arquivos de outra origem; CORS, autenticação, cookies, cabeçalhos e políticas do servidor também podem limitar o acesso.
 
 ## Extensão Chromium
 
-Os arquivos `manifest.json`, `popup.html`, `popup.css`, `popup.js`, `content.js` e `background.js` preservam a extensão VideoGrab existente. Para instalá-la, abra `chrome://extensions`, ative o modo do desenvolvedor e carregue a pasta do projeto.
+Os arquivos `manifest.json`, `popup.html`, `popup.css`, `popup.js`, `content.js` e `background.js` mantêm a extensão. Para instalar, abra `chrome://extensions`, ative o modo do desenvolvedor e carregue a pasta do projeto.
 
-## Desenvolvimento
+## Testes
 
-O aplicativo web é estático e não requer dependências de build. Teste em Chrome, Firefox e Safari atuais, tanto em desktop quanto em dispositivos móveis.
+Requer Node.js 18 ou superior. Execute:
 
-## Licença
+```bash
+npm test
+```
 
-Defina uma licença antes de redistribuir publicamente o projeto.
+Os testes cobrem URLs MP4 válidas, protocolos não permitidos, páginas que não são arquivos diretos e nomes de arquivos.
+
+## Limitações e uso responsável
+
+A ferramenta não extrai mídia de páginas de plataformas, não converte outros formatos, não baixa HLS/DASH e não contorna DRM, paywalls, autenticação ou controles de acesso. Use os mecanismos oficiais de download dos sites sempre que disponíveis e salve apenas conteúdo que você tem autorização para baixar.
+
+## Estrutura
+
+- `index.html`, `styles.css`, `app.js`: aplicativo web responsivo.
+- `src/url-utils.js`: validação de links e nomes de arquivos.
+- `tests/url-utils.test.js`: testes automatizados com Node.js.
+- Arquivos `popup.*`, `background.js`, `content.js` e `manifest.json`: extensão Chromium.

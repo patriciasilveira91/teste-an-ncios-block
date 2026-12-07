@@ -1,0 +1,12 @@
+{
+  "name": "videograb",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Ferramenta web e extensão Chromium para links diretos de arquivos MP4.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

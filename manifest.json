@@ -1,9 +1,13 @@
 {
   "manifest_version": 3,
   "name": "VideoGrab — Downloader de vídeos",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Encontre vídeos MP4 diretos em páginas e baixe arquivos autorizados pelo navegador.",
-  "permissions": ["activeTab", "downloads", "scripting"],
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "scripting"
+  ],
   "action": {
     "default_title": "VideoGrab — baixar MP4",
     "default_popup": "popup.html"
