@@ -1,6 +1,6 @@
-# VideoGrab — extensão para baixar vídeos
+# VideoGrab — extensão para baixar vídeos MP4
 
-Extensão para Chrome e navegadores Chromium, usando Manifest V3. Detecta elementos de vídeo e links diretos para arquivos de vídeo na página atual e envia os downloads compatíveis ao gerenciador nativo do navegador.
+Extensão para Chrome e navegadores Chromium, usando Manifest V3. Detecta links diretos para arquivos MP4 na página atual e envia os downloads ao gerenciador nativo do navegador.
 
 ## Instalação
 1. Baixe este repositório como ZIP e extraia os arquivos.
@@ -8,29 +8,23 @@ Extensão para Chrome e navegadores Chromium, usando Manifest V3. Detecta elemen
 3. Ative Modo do desenvolvedor.
 4. Clique em Carregar sem compactação.
 5. Selecione a pasta que contém manifest.json.
-6. Abra uma página com vídeo, clique no ícone VideoGrab e selecione Atualizar.
+6. Abra uma página com um vídeo MP4 direto, clique no ícone VideoGrab e selecione Atualizar.
 
-## O que funciona
-- Elementos HTML video e source.
-- Links diretos HTTP/HTTPS com extensões MP4, WebM, MOV, M4V e OGV.
-- Downloads via API chrome.downloads, com diálogo para escolher o destino.
-- Detecção local na aba atual; nenhum backend ou conta é necessário.
+## Recursos
+- Detecta arquivos MP4 em elementos video, source e links diretos.
+- Usa a API chrome.downloads com diálogo para escolher o destino.
+- Faz a análise localmente na aba; não usa backend, conta ou serviço externo.
 
 ## Limitações
-A extensão não converte formatos. Um arquivo WebM, MOV ou OGV é salvo no formato original, não convertido para MP4. Para obter MP4, a página precisa disponibilizar um arquivo MP4 direto.
-
-Não contorna DRM, paywalls, autenticação, controles de acesso ou restrições técnicas/de direitos autorais. Fluxos HLS (.m3u8), DASH (.mpd), URLs blob, vídeos protegidos e mídia segmentada não são tratados como downloads MP4 diretos. Use os recursos oficiais de download/exportação do site quando disponíveis.
+Esta versão baixa arquivos MP4 diretos; não converte WebM, MOV ou outros formatos para MP4. URLs blob, HLS (.m3u8), DASH (.mpd), mídia segmentada e vídeos protegidos por DRM podem não ser baixáveis diretamente. Não contorna paywalls, autenticação, controles de acesso ou restrições de direitos autorais. Use os recursos oficiais de download/exportação do site quando disponíveis.
 
 ## Permissões
-- activeTab: interagir com a aba quando o usuário abre a extensão.
+- activeTab: interagir com a aba atual.
 - downloads: iniciar downloads solicitados pelo usuário.
-- storage: reservada para preferências futuras.
-- scripting: permissão técnica para futuras melhorias de inspeção.
+- storage e scripting: reservadas para evolução de funcionalidades.
 
-O script de conteúdo lê apenas elementos e links de mídia da página aberta. Não transmite os dados para serviços externos.
-
-## Desenvolvimento
-Não requer Node.js, compilação, conta ou chave de API. Arquivos principais: manifest.json, popup.html, popup.css, popup.js, content.js e background.js.
+## Arquivos
+manifest.json, popup.html, popup.css, popup.js, content.js e background.js.
 
 ## Licença
 Defina uma licença antes de redistribuir publicamente o projeto.
