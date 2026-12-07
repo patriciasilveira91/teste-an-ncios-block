@@ -1,32 +1,31 @@
-# VideoGrab — extensão para baixar vídeos MP4
+# VideoGrab — aplicativo web de downloads MP4
 
-Extensão para Chrome e navegadores Chromium (Manifest V3). Encontra links diretos para arquivos MP4 na página atual e permite iniciar downloads pelo gerenciador nativo do navegador. Também aceita colar um link direto para um arquivo MP4.
+O VideoGrab oferece uma interface web simples para iniciar downloads de arquivos MP4 por URL direta. O projeto também mantém a extensão Chromium original em seus arquivos separados.
 
-## Instalação
-1. Baixe este repositório como ZIP e extraia os arquivos.
-2. Abra `chrome://extensions` no Chrome.
-3. Ative **Modo do desenvolvedor**.
-4. Clique em **Carregar sem compactação**.
-5. Selecione a pasta que contém `manifest.json`.
-6. Abra uma página com um vídeo MP4 direto, clique no ícone VideoGrab e atualize a lista. Você também pode colar um link MP4 direto no campo do popup.
+## Aplicativo web
 
-## Recursos
-- Detecta arquivos MP4 em elementos `video`, `source` e links diretos.
-- Permite colar um endereço HTTP/HTTPS que termine em `.mp4`.
-- Valida o protocolo e a extensão antes de iniciar o download.
-- Usa a API `chrome.downloads` com diálogo para escolher o destino.
-- Faz a análise da página localmente; não usa backend, conta ou serviço externo.
+Abra `index.html` em um navegador ou publique a raiz do repositório em um serviço de hospedagem estática (por exemplo, GitHub Pages).
 
-## Limitações e uso responsável
-Esta extensão baixa arquivos MP4 diretos e acessíveis ao navegador; não converte WebM, MOV ou outros formatos para MP4. URLs `blob:`, HLS (`.m3u8`), DASH (`.mpd`), mídia segmentada e vídeos protegidos por DRM podem não ser baixáveis diretamente. Não contorna paywalls, autenticação, controles de acesso ou restrições de direitos autorais. Use os recursos oficiais de download/exportação do site quando disponíveis e baixe apenas conteúdo que você tem autorização para salvar.
+1. Cole o endereço direto de um arquivo com extensão `.mp4`.
+2. Clique em **Baixar MP4**.
+3. O navegador tentará abrir ou baixar o arquivo conforme as permissões e cabeçalhos enviados pelo servidor de origem.
 
-## Permissões
-- `activeTab`: interagir com a aba atual.
-- `downloads`: iniciar downloads solicitados pelo usuário.
-- `scripting`: analisar a página atual sob demanda.
+Não é necessário backend, conta ou chave de API. A interface não envia URLs a um servidor próprio.
 
-## Arquivos
-`manifest.json`, `popup.html`, `popup.css`, `popup.js`, `content.js` e `background.js`.
+## Limitações importantes
+
+A aplicação web não consegue extrair mídia de páginas de plataformas de vídeo. Ela aceita apenas URLs diretas de arquivos MP4. O atributo de download pode ser ignorado pelo navegador em links de outra origem; nesse caso, o servidor pode abrir o vídeo em vez de baixá-lo. A experiência também depende de CORS, autenticação, cabeçalhos e políticas do servidor. Não converte WebM/MOV, não baixa HLS/DASH e não contorna DRM, paywalls ou controles de acesso.
+
+Baixe somente conteúdo que você tem autorização para salvar e prefira os recursos oficiais de download dos sites.
+
+## Extensão Chromium
+
+Os arquivos `manifest.json`, `popup.html`, `popup.css`, `popup.js`, `content.js` e `background.js` preservam a extensão VideoGrab existente. Para instalá-la, abra `chrome://extensions`, ative o modo do desenvolvedor e carregue a pasta do projeto.
+
+## Desenvolvimento
+
+O aplicativo web é estático e não requer dependências de build. Teste em Chrome, Firefox e Safari atuais, tanto em desktop quanto em dispositivos móveis.
 
 ## Licença
+
 Defina uma licença antes de redistribuir publicamente o projeto.
